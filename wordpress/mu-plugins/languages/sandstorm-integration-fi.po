@@ -1,0 +1,172 @@
+# WordPress Sandstorm package localisation
+# Copyright (C) 2018
+# This file is distributed under the same license as the Wordpress Sandstorm package.
+# Jan Jambor, XWare GmbH <jan.jambor@xwr.ch>, 2018.
+# Lauri Ojansivu, xet7.org <x@xet7.org>, 2018.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: sandstorm-integration\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 15:43-0500\n"
+"PO-Revision-Date: 2026-11-30 15:43-0500\n"
+"Last-Translator: WordPress Sandstorm contributors\n"
+"Language-Team: fi\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: sandstorm/dashboard.php:13
+msgid "Public site generation"
+msgstr "Julkisen sivuston luominen"
+
+#: sandstorm/dashboard.php:15
+msgid "Public site domain"
+msgstr "Julkisen sivuston verkkotunnus"
+
+#: sandstorm/dashboard.php:26
+msgid "Public site regenerated."
+msgstr "Julkinen sivusto on päivitetty."
+
+#: sandstorm/dashboard.php:28
+msgid "Sandstorm-hosted WordPress public sites are statically generated to keep them secure. The site is automatically regenerated on post publishing and editing. Switching themes or saving theme changes also regenerates the site."
+msgstr "Sandstormissa julkiset WordPress-sivustot luodaan turvallisuussyistä staattisina. Sivusto päivitetään automaattisesti, kun julkaiset tai muokkaat artikkeleita, vaihdat teemaa tai tallennat teeman muutokset."
+
+#: sandstorm/dashboard.php:31
+msgid "Use the button below to generate your first public snapshot."
+msgstr "Luo sivuston ensimmäinen julkinen versio alla olevalla painikkeella."
+
+#. translators: %s is the formatted generation date and time.
+#: sandstorm/dashboard.php:39
+#, php-format
+msgid "Last generated: %s"
+msgstr "Luotu viimeksi: %s"
+
+#: sandstorm/dashboard.php:45 sandstorm/site-links.php:173
+msgid "Regenerate public site"
+msgstr "Rakenna julkinen sivusto"
+
+#: sandstorm/dashboard.php:51
+msgid "The public site address is unavailable. Reopen the grain to try again."
+msgstr "Sivuston julkista osoitetta ei ole saatavilla. Yritä uudelleen avaamalla grain uudelleen."
+
+#. translators: %s is the link to the public site.
+#: sandstorm/dashboard.php:57
+#, php-format
+msgid "Public site: %s"
+msgstr "Julkinen sivustosi on saatavilla osoitteessa: %s"
+
+#: sandstorm/dashboard.php:65
+msgid "Publishing domain saved."
+msgstr "Julkaisun verkkotunnus on tallennettu."
+
+#: sandstorm/dashboard.php:71
+msgid "Publishing domain"
+msgstr "Julkaisun verkkotunnus"
+
+#: sandstorm/dashboard.php:73
+msgid "Default domain"
+msgstr "Oletusverkkotunnus"
+
+#: sandstorm/dashboard.php:74
+msgid "Custom domain"
+msgstr "Oma verkkotunnus"
+
+#: sandstorm/dashboard.php:77
+msgid "Custom domain name"
+msgstr "Oman verkkotunnuksen nimi"
+
+#: sandstorm/dashboard.php:80
+msgid "Add these records at your DNS provider. The public link will use HTTPS."
+msgstr "Lisää nämä tietueet DNS-palveluntarjoajasi asetuksiin. Julkinen linkki käyttää HTTPS-yhteyttä."
+
+#: sandstorm/dashboard.php:81
+msgid "Type"
+msgstr "Tyyppi"
+
+#: sandstorm/dashboard.php:81
+msgid "Name"
+msgstr "Nimi"
+
+#: sandstorm/dashboard.php:81
+msgid "Value"
+msgstr "Arvo"
+
+#: sandstorm/dashboard.php:115
+msgid "Administrator permission required."
+msgstr "Tarvitset pääkäyttäjän oikeudet."
+
+#: sandstorm/dashboard.php:120
+msgid "Custom domain settings are unavailable for this session."
+msgstr "Oman verkkotunnuksen asetukset eivät ole käytettävissä tässä istunnossa."
+
+#: sandstorm/dashboard.php:132
+msgid "Enter a domain name such as www.example.com, without a scheme, port, or path."
+msgstr "Anna verkkotunnus, esimerkiksi www.example.com, ilman protokollaa, porttia tai polkua."
+
+#: sandstorm/dashboard.php:137
+msgid "Choose Default domain or Custom domain."
+msgstr "Valitse oletusverkkotunnus tai oma verkkotunnus."
+
+#: sandstorm/dashboard.php:149
+msgid "Publishing permission required."
+msgstr "Tarvitset julkaisuoikeudet."
+
+#: sandstorm/dashboard.php:154
+msgid "Sandstorm could not provide the public address for the snapshot. Reopen the grain and try again."
+msgstr "Sandstorm ei pystynyt antamaan staattisen sivuston julkista osoitetta. Avaa grain uudelleen ja yritä uudelleen."
+
+#: sandstorm/dashboard.php:159
+msgid "Could not start the public site rebuild."
+msgstr "Julkisen sivuston päivittämistä ei voitu aloittaa."
+
+#: sandstorm/dashboard.php:172
+#, php-format
+msgid "Exporter exited with status %d."
+msgstr "Vienti päättyi tilakoodiin %d."
+
+#: sandstorm/dashboard.php:173
+msgid "Could not rebuild the public site."
+msgstr "Julkista sivustoa ei voitu päivittää."
+
+#: sandstorm/dashboard.php:174
+msgid "Public site rebuild failed"
+msgstr "Julkisen sivuston päivitys epäonnistui"
+
+#: sandstorm/identity.php:63
+msgid "This page requires a Sandstorm sharing permission."
+msgstr "Tämä sivu edellyttää Sandstormin jako-oikeutta."
+
+#: sandstorm/outbound-http.php:34
+msgid "Automatic WordPress.org requests are disabled in this grain."
+msgstr "Automaattiset pyynnöt WordPress.org-palveluun on poistettu käytöstä tässä grainissa."
+
+#: sandstorm/outbound-http.php:53
+msgid "Browse WordPress.org plugins"
+msgstr "Selaa WordPress.orgin lisäosia"
+
+#: sandstorm/outbound-http.php:54
+msgid "Browse WordPress.org themes"
+msgstr "Selaa WordPress.orgin teemoja"
+
+#: sandstorm/site-links.php:85
+#, php-format
+msgid "View published %s"
+msgstr "Näytä julkaistu versio (%s)"
+
+#: sandstorm/site-links.php:150
+msgid "Sandstorm could not provide the public site address. Reopen the grain and try again."
+msgstr "Sandstorm ei pystynyt antamaan sivuston julkista osoitetta. Avaa grain uudelleen ja yritä uudelleen."
+
+#: sandstorm/site-links.php:151
+msgid "Public site unavailable"
+msgstr "Julkinen sivusto ei ole käytettävissä"
+
+#: sandstorm/site-links.php:164
+msgid "View public site"
+msgstr "Näytä julkinen sivusto"
+
+#: sandstorm/site-links.php:174
+msgid "is saved in WordPress."
+msgstr "on tallennettu WordPressiin."

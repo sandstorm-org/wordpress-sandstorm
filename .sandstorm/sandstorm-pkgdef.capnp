@@ -19,9 +19,9 @@ const pkgdef :Spk.PackageDefinition = (
 
     appTitle = (defaultText = "WordPress"),
 
-    appVersion = 19,  # Increment this for every release.
+    appVersion = 20,  # Increment this for every release.
 
-    appMarketingVersion = (defaultText = "v2023.03.02 (4.9.8)"),
+    appMarketingVersion = (defaultText = "v2026.11.30 (7.1.5)"),
     # Human-readable representation of appVersion. Should match the way you
     # identify versions of your app in documentation and marketing.
 
@@ -29,13 +29,13 @@ const pkgdef :Spk.PackageDefinition = (
       # Define your "new document" handlers here.
       ( title = (defaultText = "New site"),
         nounPhrase = (defaultText = "site"),
-        command = .startCommand
+        command = .command
         # The command to run when starting for the first time. (".myCommand"
         # is just a constant defined at the bottom of the file.)
       )
     ],
 
-    continueCommand = .continueCommand,
+    continueCommand = .command,
     # This is the command called to start your app back up after it has been
     # shut down for inactivity. Here we're using the same command as for
     # starting a new instance, but you could use different commands for each
@@ -78,15 +78,6 @@ const pkgdef :Spk.PackageDefinition = (
       # "Document editor", or "Notetaking", or "Email client". This will be displayed under the app
       # title in the grid view in the app market.
 
-      screenshots = [
-        # Screenshots to use for marketing purposes.  Examples below.
-        # Sizes are given in device-independent pixels, so if you took these
-        # screenshots on a Retina-style high DPI screen, divide each dimension by two.
-        (width = 1166, height = 675, png = embed "app-graphics/wordpress_example_01.png"),
-        (width = 1166, height = 675, png = embed "app-graphics/wordpress_example_02.png"),
-        (width = 1166, height = 675, png = embed "app-graphics/wordpress_example_03.png"),
-        (width = 1166, height = 675, png = embed "app-graphics/wordpress_example_04.png")
-      ],
       changeLog = (defaultText = embed "changeLog.md"),
       # Documents the history of changes in Github-flavored markdown format (with the same restrictions
       # as govern `description`). We recommend formatting this with an H1 heading for each version
@@ -94,35 +85,19 @@ const pkgdef :Spk.PackageDefinition = (
     ),
   ),
 
-  sourceMap = (
-    # Here we defined where to look for files to copy into your package. The
-    # `spk dev` command actually figures out what files your app needs
-    # automatically by running it on a FUSE filesystem. So, the mappings
-    # here are only to tell it where to find files that the app wants.
-    searchPath = [
-      ( sourcePath = "." ),  # Search this directory first.
-      ( sourcePath = "/opt/app" ),
-      ( sourcePath = "/",    # Then search the system root directory.
-        hidePaths = [ "home", "proc", "sys",
-                      "etc/passwd", "etc/hosts", "etc/host.conf",
-                      "etc/nsswitch.conf", "etc/resolv.conf" ]
-        # You probably don't want the app pulling files from these places,
-        # so we hide them. Note that /dev, /var, and /tmp are implicitly
-        # hidden because Sandstorm itself provides them.
-      )
-    ]
-  ),
-
-  fileList = "sandstorm-files.list",
-  # `spk dev` will write a list of all the files your app uses to this file.
-  # You should review it later, before shipping your app.
-
-  alwaysInclude = ["wordpress-read-only", "read-only-plugins"],
-  # Fill this list with more names of files or directories that should be
-  # included in your package, even if not listed in sandstorm-files.list.
-  # Use this to force-include stuff that you know you need but which may
-  # not have been detected as a dependency during `spk dev`. If you list
-  # a directory here, its entire contents will be included recursively.
+  sourceMap = (searchPath = [
+    (sourcePath = "/opt/app"),
+    (sourcePath = "/", hidePaths = ["home", "proc", "sys", "etc/hosts", "etc/passwd"]),
+  ]),
+  fileList = "/opt/wordpress-sandstorm-build/runtime-files.list",
+  alwaysInclude = [
+    "sandstorm-manifest", "sandstorm-http-bridge", "sandstorm-http-bridge-config",
+    "opt/app/build/wordpress", "opt/app/build/powerbox-http-proxy", "opt/app/build/nginx-file-writes.so",
+    "opt/app/.sandstorm/launcher.sh", "opt/app/publishing", "opt/app/runtime",
+    "opt/app/wordpress", "opt/app/.sandstorm/utils/get-public-id",
+    "etc/hosts", "etc/passwd", "etc/nginx/mime.types", "etc/nginx/fastcgi.conf",
+    "etc/ssl/certs/ca-certificates.crt", "usr/share/zoneinfo",
+  ],
 
 bridgeConfig = (
   # Used for integrating permissions and roles into the Sandstorm shell
@@ -261,30 +236,7 @@ bridgeConfig = (
 ),
 );
 
-const startCommand :Spk.Manifest.Command = (
-  # Here we define the command used to start up your server.
-  argv = ["/sandstorm-http-bridge", "10000", "--", "/start.sh"],
-  environ = [
-    # Note that this defines the *entire* environment seen by your app.
-    (key = "PATH", value = "/usr/local/bin:/usr/bin:/bin"),
-    (key = "SANDSTORM", value = "1"),
-    # Export SANDSTORM=1 into the environment, so that apps running within Sandstorm
-    # can detect if $SANDSTORM="1" at runtime, switching UI and/or backend to use
-    # the app's Sandstorm-specific integration code.
-    (key = "POWERBOX_WEBSOCKET_PORT", value = "3000"),
-    (key = "POWERBOX_PROXY_PORT", value = "4000"),
-  ]
-);
-
-const continueCommand :Spk.Manifest.Command = (
-  argv = ["/sandstorm-http-bridge", "10000", "--", "/continue.sh"],
-  environ = [
-    (key = "PATH", value = "/usr/local/bin:/usr/bin:/bin"),
-    (key = "SANDSTORM", value = "1"),
-    # Export SANDSTORM=1 into the environment, so that apps running within Sandstorm
-    # can detect if $SANDSTORM="1" at runtime, switching UI and/or backend to use
-    # the app's Sandstorm-specific integration code.
-    (key = "POWERBOX_WEBSOCKET_PORT", value = "3000"),
-    (key = "POWERBOX_PROXY_PORT", value = "4000"),
-  ]
+const command :Spk.Manifest.Command = (
+  argv = ["/sandstorm-http-bridge", "10000", "--", "/bin/bash", "/opt/app/.sandstorm/launcher.sh"],
+  environ = [(key = "PATH", value = "/usr/sbin:/usr/bin:/bin")],
 );

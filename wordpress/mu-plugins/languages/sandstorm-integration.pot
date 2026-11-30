@@ -1,0 +1,175 @@
+# WordPress Sandstorm integration translations.
+msgid ""
+msgstr ""
+"Project-Id-Version: sandstorm-integration\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-30 15:43-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: sandstorm/dashboard.php:13
+msgid "Public site generation"
+msgstr ""
+
+#: sandstorm/dashboard.php:15
+msgid "Public site domain"
+msgstr ""
+
+#: sandstorm/dashboard.php:26
+msgid "Public site regenerated."
+msgstr ""
+
+#: sandstorm/dashboard.php:28
+msgid ""
+"Sandstorm-hosted WordPress public sites are statically generated to keep "
+"them secure. The site is automatically regenerated on post publishing and "
+"editing. Switching themes or saving theme changes also regenerates the site."
+msgstr ""
+
+#: sandstorm/dashboard.php:31
+msgid "Use the button below to generate your first public snapshot."
+msgstr ""
+
+#. translators: %s is the formatted generation date and time.
+#: sandstorm/dashboard.php:39
+#, php-format
+msgid "Last generated: %s"
+msgstr ""
+
+#: sandstorm/dashboard.php:45 sandstorm/site-links.php:173
+msgid "Regenerate public site"
+msgstr ""
+
+#: sandstorm/dashboard.php:51
+msgid "The public site address is unavailable. Reopen the grain to try again."
+msgstr ""
+
+#. translators: %s is the link to the public site.
+#: sandstorm/dashboard.php:57
+#, php-format
+msgid "Public site: %s"
+msgstr ""
+
+#: sandstorm/dashboard.php:65
+msgid "Publishing domain saved."
+msgstr ""
+
+#: sandstorm/dashboard.php:71
+msgid "Publishing domain"
+msgstr ""
+
+#: sandstorm/dashboard.php:73
+msgid "Default domain"
+msgstr ""
+
+#: sandstorm/dashboard.php:74
+msgid "Custom domain"
+msgstr ""
+
+#: sandstorm/dashboard.php:77
+msgid "Custom domain name"
+msgstr ""
+
+#: sandstorm/dashboard.php:80
+msgid "Add these records at your DNS provider. The public link will use HTTPS."
+msgstr ""
+
+#: sandstorm/dashboard.php:81
+msgid "Type"
+msgstr ""
+
+#: sandstorm/dashboard.php:81
+msgid "Name"
+msgstr ""
+
+#: sandstorm/dashboard.php:81
+msgid "Value"
+msgstr ""
+
+#: sandstorm/dashboard.php:115
+msgid "Administrator permission required."
+msgstr ""
+
+#: sandstorm/dashboard.php:120
+msgid "Custom domain settings are unavailable for this session."
+msgstr ""
+
+#: sandstorm/dashboard.php:132
+msgid ""
+"Enter a domain name such as www.example.com, without a scheme, port, or path."
+msgstr ""
+
+#: sandstorm/dashboard.php:137
+msgid "Choose Default domain or Custom domain."
+msgstr ""
+
+#: sandstorm/dashboard.php:149
+msgid "Publishing permission required."
+msgstr ""
+
+#: sandstorm/dashboard.php:154
+msgid ""
+"Sandstorm could not provide the public address for the snapshot. Reopen the "
+"grain and try again."
+msgstr ""
+
+#: sandstorm/dashboard.php:159
+msgid "Could not start the public site rebuild."
+msgstr ""
+
+#: sandstorm/dashboard.php:172
+#, php-format
+msgid "Exporter exited with status %d."
+msgstr ""
+
+#: sandstorm/dashboard.php:173
+msgid "Could not rebuild the public site."
+msgstr ""
+
+#: sandstorm/dashboard.php:174
+msgid "Public site rebuild failed"
+msgstr ""
+
+#: sandstorm/identity.php:63
+msgid "This page requires a Sandstorm sharing permission."
+msgstr ""
+
+#: sandstorm/outbound-http.php:34
+msgid "Automatic WordPress.org requests are disabled in this grain."
+msgstr ""
+
+#: sandstorm/outbound-http.php:53
+msgid "Browse WordPress.org plugins"
+msgstr ""
+
+#: sandstorm/outbound-http.php:54
+msgid "Browse WordPress.org themes"
+msgstr ""
+
+#: sandstorm/site-links.php:85
+#, php-format
+msgid "View published %s"
+msgstr ""
+
+#: sandstorm/site-links.php:150
+msgid ""
+"Sandstorm could not provide the public site address. Reopen the grain and "
+"try again."
+msgstr ""
+
+#: sandstorm/site-links.php:151
+msgid "Public site unavailable"
+msgstr ""
+
+#: sandstorm/site-links.php:164
+msgid "View public site"
+msgstr ""
+
+#: sandstorm/site-links.php:174
+msgid "is saved in WordPress."
+msgstr ""

@@ -1,4 +1,8 @@
 .DS_Store
-/wordpress-read-only
-/sandstorm/tmp
 *.spk
+.codex/skills/sandstorm-app-author/
+.claude/skills/sandstorm-app-author/
+
+/build/
+/.sandstorm/caches/
+/.sandstorm/sandstorm-test-app-id

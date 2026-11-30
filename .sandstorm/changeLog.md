@@ -1,3 +1,10 @@
+## v2026.11.30 (7.1.5)
+- Upgrade WordPress from 4.9.8 to 7.1.5 with PHP 8.4 and an updated SQLite driver.
+- Migrate a copy of each legacy site's database and preserve its uploads, themes, and plugins. Legacy plugins start inactive. If the active theme cannot render the homepage, the grain uses a bundled theme.
+- Editor links support reloading and deep linking. “View public site” opens the published snapshot.
+- Generate the first public snapshot from the dashboard. Published post and page changes, theme switches, and theme edits then trigger automatic rebuilds. The dashboard shows the last generation time and any errors.
+- Choose the default Sandstorm address or a custom domain for public links and feeds.
+- Keep routine dashboard visits offline. Installing from the WordPress.org plugin or theme directory uses Sandstorm Powerbox access on request.
 ## v2023.03.02 (4.9.8)
 - Fix certificate error when downloading plugins and theme updates.
 ## v2023.02.22 (4.9.8)

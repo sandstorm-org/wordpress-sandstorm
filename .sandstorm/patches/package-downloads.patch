@@ -1,0 +1,18 @@
+--- a/wp-includes/http.php
++++ b/wp-includes/http.php
+@@ -584,7 +584,14 @@
+ 	$same_host   = isset( $parsed_home['host'] ) && strtolower( $parsed_home['host'] ) === strtolower( $parsed_url['host'] );
+ 	$host        = trim( $parsed_url['host'], '.' );
+ 
+-	if ( ! $same_host ) {
++	// The Sandstorm proxy resolves official package URLs outside the grain.
++	$proxied_package = false;
++	if ( preg_match( '~^https://downloads\.wordpress\.org/(?:plugin|theme)/[a-z0-9_-][a-z0-9._-]*\.zip$~iD', $url ) ) {
++		$proxy = new WP_HTTP_Proxy();
++		$proxied_package = $proxy->is_enabled() && $proxy->send_through_proxy( $url );
++	}
++
++	if ( ! $same_host && ! $proxied_package ) {
+ 		if ( preg_match( '#^(([1-9]?\d|1\d\d|25[0-5]|2[0-4]\d)\.){3}([1-9]?\d|1\d\d|25[0-5]|2[0-4]\d)$#', $host ) ) {
+ 			$ip = $host;
+ 		} else {

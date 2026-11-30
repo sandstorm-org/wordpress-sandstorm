@@ -1,0 +1,78 @@
+--- a/wp-admin/user-edit.php
++++ b/wp-admin/user-edit.php
+@@ -61,7 +61,6 @@
+-	'<p>' . __( 'You can change your password, turn on keyboard shortcuts, change the color scheme of your WordPress administration screens, and turn off the WYSIWYG (Visual) editor, among other things. You can hide the Toolbar (formerly called the Admin Bar) from the front end of your site, however it cannot be disabled on the admin screens.' ) . '</p>' .
++	'<p>' . __( 'You can turn on keyboard shortcuts, change the color scheme of your WordPress administration screens, and turn off the WYSIWYG (Visual) editor, among other things. You can hide the Toolbar (formerly called the Admin Bar) from the front end of your site, however it cannot be disabled on the admin screens.' ) . '</p>' .
+ 	'<p>' . __( 'You can select the language you wish to use while using the WordPress administration screen without affecting the language site visitors see.' ) . '</p>' .
+ 	'<p>' . __( 'Your username cannot be changed, but you can use other fields to enter your real name or a nickname, and change which name to display on your posts.' ) . '</p>' .
+-	'<p>' . __( 'You can log out of other devices, such as your phone or a public computer, by clicking the Log Out Everywhere Else button.' ) . '</p>' .
+ 	'<p>' . __( 'Required fields are indicated; the rest are optional. Profile information will only be displayed if your theme is set up to do so.' ) . '</p>' .
+ 	'<p>' . __( 'Remember to click the Update Profile button when you are finished.' ) . '</p>';
+ 
+@@ -196,7 +195,6 @@
+ 		}
+ 
+ 		$title    = sprintf( $title, $profile_user->display_name );
+-		$sessions = WP_Session_Tokens::get_instance( $profile_user->ID );
+ 
+ 		require_once ABSPATH . 'wp-admin/admin-header.php';
+ 		?>
+@@ -762,40 +760,6 @@
+ 								</tr>
+ 							<?php endif; ?>
+ 
+-							<?php if ( IS_PROFILE_PAGE && count( $sessions->get_all() ) === 1 ) : ?>
+-								<tr class="user-sessions-wrap hide-if-no-js">
+-									<th><?php _e( 'Sessions' ); ?></th>
+-									<td aria-live="assertive">
+-										<div class="destroy-sessions"><button type="button" disabled class="button"><?php _e( 'Log Out Everywhere Else' ); ?></button></div>
+-										<p class="description">
+-											<?php _e( 'You are only logged in at this location.' ); ?>
+-										</p>
+-									</td>
+-								</tr>
+-							<?php elseif ( IS_PROFILE_PAGE && count( $sessions->get_all() ) > 1 ) : ?>
+-								<tr class="user-sessions-wrap hide-if-no-js">
+-									<th><?php _e( 'Sessions' ); ?></th>
+-									<td aria-live="assertive">
+-										<div class="destroy-sessions"><button type="button" class="button" id="destroy-sessions"><?php _e( 'Log Out Everywhere Else' ); ?></button></div>
+-										<p class="description">
+-											<?php _e( 'Did you lose your phone or leave your account logged in at a public computer? You can log out everywhere else, and stay logged in here.' ); ?>
+-										</p>
+-									</td>
+-								</tr>
+-							<?php elseif ( ! IS_PROFILE_PAGE && $sessions->get_all() ) : ?>
+-								<tr class="user-sessions-wrap hide-if-no-js">
+-									<th><?php _e( 'Sessions' ); ?></th>
+-									<td>
+-										<p><button type="button" class="button" id="destroy-sessions"><?php _e( 'Log Out Everywhere' ); ?></button></p>
+-										<p class="description">
+-											<?php
+-											/* translators: %s: User's display name. */
+-											printf( __( 'Log %s out of all locations.' ), esc_html( $profile_user->display_name ) );
+-											?>
+-										</p>
+-									</td>
+-								</tr>
+-							<?php endif; ?>
+ 						</table>
+ 
+ 					<?php if ( wp_is_application_passwords_available_for_user( $user_id ) || ! wp_is_application_passwords_supported() ) : ?>
+--- a/wp-includes/comment-template.php
++++ b/wp-includes/comment-template.php
+@@ -2628,12 +2628,10 @@
+ 		'logged_in_as'         => sprintf(
+ 			'<p class="logged-in-as">%s%s</p>',
+ 			sprintf(
+-				/* translators: 1: User name, 2: Edit user link, 3: Logout URL. */
+-				__( 'Logged in as %1$s. <a href="%2$s">Edit your profile</a>. <a href="%3$s">Log out?</a>' ),
++				/* translators: 1: User name, 2: Edit user link. */
++				__( 'Logged in as %1$s. <a href="%2$s">Edit your profile</a>.' ),
+ 				$user_identity,
+-				get_edit_user_link(),
+-				/** This filter is documented in wp-includes/link-template.php */
+-				wp_logout_url( apply_filters( 'the_permalink', get_permalink( $post_id ), $post_id ) )
++				get_edit_user_link()
+ 			),
+ 			$required_text
+ 		),
